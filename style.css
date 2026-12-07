@@ -19,6 +19,18 @@ button { font: inherit; color: inherit; cursor: pointer; }
 button:disabled { cursor: default; opacity: .4; }
 button:focus-visible, input:focus-visible { outline: 2px solid var(--wood); outline-offset: 2px; }
 
+/* Safari 26 on the iPhone and iPad blurs the page under the status bar unless a fixed, full-width element with a
+   solid background touches the top edge: then it extends that colour instead (same fix as in ladder and lean-game,
+   checked on the iPhone 2026-12-07). Over 10 px tall, so WebKit reads its colour from CSS; the board starts below
+   it. In the side-by-side layout its right end takes the panel's colour, so it does not show over the panel. */
+.status-strip { position: fixed; top: 0; left: 0; right: 0; z-index: 1; height: calc(env(safe-area-inset-top) + 12px); background: var(--ground); pointer-events: none; }
+@media (min-width: 721px) {
+  body:has(.side) .status-strip {
+    --right: env(safe-area-inset-right);
+    background: linear-gradient(to left, transparent var(--right), var(--panel) var(--right) calc(var(--right) + 299px), var(--line) calc(var(--right) + 299px) calc(var(--right) + 300px), transparent calc(var(--right) + 300px)) var(--ground);
+  }
+}
+
 /* Fixed to the screen: on the iPhone home screen 100dvh is taller than the space the page gets. */
 #app { position: fixed; inset: 0; display: flex; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
 .loading { margin: auto; }
@@ -88,9 +100,12 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--wood); outl
 @media (max-width: 720px) {
   #app { flex-direction: column; }
   html { background: var(--panel); }
-  .board-area { flex: 1 1 0; min-height: 0; padding: 6px; }
+  /* The board as wide as the screen: the wood's own margin is the only edge. On top, room for the status strip. */
+  .board-area { flex: 1 1 0; min-height: 0; padding: 12px 0 6px; }
   #board { height: 100%; max-height: none; }
-  .side { flex: none; width: auto; max-height: 62dvh; gap: 14px; padding: 16px 18px; border-left: 0; border-top: 1px solid var(--line); }
+  /* The panel's colour reaches the bottom of the screen; its content stays above the home indicator. */
+  #app { padding-bottom: 0; }
+  .side { flex: none; width: auto; max-height: 62dvh; gap: 14px; padding: 16px 18px calc(16px + env(safe-area-inset-bottom)); border-left: 0; border-top: 1px solid var(--line); }
   .rank { flex-direction: row; align-items: baseline; gap: 10px; }
   .rank-value { font-size: 26px; }
   .verdict { font-size: 24px; }

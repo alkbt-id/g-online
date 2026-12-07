@@ -2,7 +2,7 @@
 <html lang="ru" data-mode="local">
 <head>
   <meta charset="utf-8">
-  <meta name="online-version" content="2026-11-19 09:26">
+  <meta name="online-version" content="2026-12-07 15:19">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#111316">
   <title>G · ONLINE</title>
@@ -10,7 +10,10 @@
   <meta name="apple-mobile-web-app-title" content="G Online">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <!-- Not black-translucent: since iOS 26 a home-screen app installed with it blurs the top of the page under the
+       status bar whatever the page does, and on the iPhone the page stopped short of the screen's bottom (2026-12-07).
+       iOS reads this when the icon is added: after a change, remove the icon and add it again. -->
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icon.png">
   <link rel="manifest" href="manifest.webmanifest">
@@ -18,6 +21,7 @@
   <script type="module" src="app.mjs"></script>
 </head>
 <body>
+  <div class="status-strip" aria-hidden="true"></div>
   <main id="app"></main>
   <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');</script>
 </body>
